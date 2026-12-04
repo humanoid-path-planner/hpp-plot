@@ -99,11 +99,10 @@ class InteractiveGraphViewer:
                     )
                     return True, f"Random config generated in state '{state_name}'"
 
-                if error < min_error:
-                    min_error = error
+                min_error = min(min_error, error)
 
             return False, f"Failed to apply constraints (best error: {min_error:.4f})"
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             return False, f"Exception: {e!s}"
 
     def _generate_from_current_config(self, state_name):
@@ -129,7 +128,7 @@ class InteractiveGraphViewer:
                 return True, f"Configuration successfully projected to '{state_name}'"
 
             return False, f"Failed to project (error: {error:.4f})"
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             return False, f"Exception: {e!s}"
 
     def _set_target_state(self, state_name):
@@ -153,11 +152,10 @@ class InteractiveGraphViewer:
                     self.problem.addGoalConfig(q_goal)
                     return True, f"Target configuration added in state '{state_name}'"
 
-                if error < min_error:
-                    min_error = error
+                min_error = min(min_error, error)
 
             return False, f"Failed to generate target (best error: {min_error:.4f})"
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             return False, f"Exception: {e!s}"
 
     def _extend_current_to_current(self, edge_name):
@@ -182,7 +180,7 @@ class InteractiveGraphViewer:
                 return True, f"Successfully extended along '{edge_name}'"
 
             return False, f"Failed to extend along edge (error code/status: {error})"
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             return False, f"Exception: {e!s}"
 
     def _extend_current_to_random(self, edge_name):
@@ -215,7 +213,7 @@ class InteractiveGraphViewer:
                 )
 
             return False, f"Failed to extend along edge (error code/status: {error})"
-        except Exception as e:
+        except Exception as e:  # noqa: BLE001
             return False, f"Exception: {e!s}"
 
     def _resolve_state_name(self, state_identifier):
@@ -228,19 +226,19 @@ class InteractiveGraphViewer:
         try:
             self.graph.getState(token)
             return token
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
 
         try:
             states = self.graph.getStates() or []
-        except Exception:
+        except Exception:  # noqa: BLE001
             states = []
 
         for state in states:
             try:
                 if str(state.id()) == token:
                     return state.name()
-            except Exception:
+            except Exception:  # noqa: BLE001, S112
                 continue
 
         return None
@@ -255,19 +253,19 @@ class InteractiveGraphViewer:
         try:
             self.graph.getTransition(token)
             return token
-        except Exception:
+        except Exception:  # noqa: BLE001, S110
             pass
 
         try:
             transitions = self.graph.getTransitions() or []
-        except Exception:
+        except Exception:  # noqa: BLE001
             transitions = []
 
         for edge in transitions:
             try:
                 if str(edge.id()) == token:
                     return edge.name()
-            except Exception:
+            except Exception:  # noqa: BLE001, S112
                 continue
 
         return None

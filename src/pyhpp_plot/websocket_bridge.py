@@ -121,7 +121,7 @@ class GraphWebSocketBridge:
             if response is None and self.on_message is not None:
                 try:
                     response = self.on_message(message)
-                except Exception:
+                except Exception:  # noqa: BLE001
                     response = None
             if response is not None:
                 await websocket.send(json.dumps(_jsonable(response)))
@@ -152,7 +152,7 @@ class GraphWebSocketBridge:
         ):
             try:
                 snapshot = self.snapshot_provider()
-            except Exception:
+            except Exception:  # noqa: BLE001
                 snapshot = None
             if snapshot is not None:
                 return snapshot
