@@ -42,7 +42,7 @@ def _call_optional(obj: Any, names: Iterable[str], default: Any = None) -> Any:
             return candidate()
         except TypeError:
             continue
-        except Exception:
+        except Exception:  # noqa: BLE001, S112
             continue
 
     return default
@@ -61,7 +61,7 @@ def _get_nc_names(nc_list: Any) -> list[str]:
     for nc in nc_list:
         try:
             result.append(nc.function().name())
-        except Exception:
+        except Exception:  # noqa: BLE001
             result.append("Unknown")
     return result
 
@@ -75,7 +75,7 @@ def _serialize_graph(graph: Graph) -> dict[str, Any]:
 
     nodeIsWaypointByName = set()
     for edge in transitions:
-        edge: Transition = edge
+        edge: Transition = edge  # noqa: PLW0127
         try:
             if edge.isWaypointTransition():
                 nb = edge.nbWaypoints()
@@ -83,26 +83,26 @@ def _serialize_graph(graph: Graph) -> dict[str, Any]:
                     inner_edge = edge.waypoint(i)
                     _, target_name = graph.getNodesConnectedByTransition(inner_edge)
                     nodeIsWaypointByName.add(target_name)
-        except Exception:
+        except Exception:  # noqa: BLE001, S112
             continue
 
     def _serialize_state(state: Any) -> dict[str, Any] | None:
         try:
             state_id = str(state.id())
             state_name = state.name()
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
         try:
             constraints = graph.displayStateConstraints(state)
-        except Exception:
+        except Exception:  # noqa: BLE001
             constraints = None
 
         try:
             numerical_constraints = _get_nc_names(
                 graph.getNumericalConstraintsForState(state)
             )
-        except Exception:
+        except Exception:  # noqa: BLE001
             numerical_constraints = None
 
         return {
@@ -116,24 +116,24 @@ def _serialize_graph(graph: Graph) -> dict[str, Any]:
     def _serialize_edge(edge: Any) -> dict[str, Any] | None:
         try:
             source, target = graph.getNodesConnectedByTransition(edge)
-        except Exception:
+        except Exception:  # noqa: BLE001
             return None
 
         try:
             weight = _normalize_weight(graph.getWeight(edge))
-        except Exception:
+        except Exception:  # noqa: BLE001
             weight = None
 
         try:
             constraints = graph.displayEdgeConstraints(edge)
-        except Exception:
+        except Exception:  # noqa: BLE001
             constraints = None
 
         try:
             numerical_constraints = _get_nc_names(
                 graph.getNumericalConstraintsForEdge(edge)
             )
-        except Exception:
+        except Exception:  # noqa: BLE001
             numerical_constraints = None
 
         return {
