@@ -99,8 +99,7 @@ class InteractiveGraphViewer:
                     )
                     return True, f"Random config generated in state '{state_name}'"
 
-                if error < min_error:
-                    min_error = error
+                min_error = min(min_error, error)
 
             return False, f"Failed to apply constraints (best error: {min_error:.4f})"
         except Exception as e:
@@ -153,8 +152,7 @@ class InteractiveGraphViewer:
                     self.problem.addGoalConfig(q_goal)
                     return True, f"Target configuration added in state '{state_name}'"
 
-                if error < min_error:
-                    min_error = error
+                min_error = min(min_error, error)
 
             return False, f"Failed to generate target (best error: {min_error:.4f})"
         except Exception as e:
