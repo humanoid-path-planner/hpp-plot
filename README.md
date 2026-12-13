@@ -31,8 +31,10 @@ The graph viewer can also be started from a Python script:
 ```python
 from pyhpp_plot import GraphViewerThread
 
+
 def on_config(config, label):
     print(label, config)
+
 
 GraphViewerThread(graph, problem, on_config).start()
 ```
